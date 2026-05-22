@@ -1,0 +1,46 @@
+[project]
+name = "typeclaw"
+version = "0.1.0"
+description = "一个自己实现的类似 OpenClaw 的项目"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "lark-oapi>=1.6.5",
+    "pydantic-ai>=1.100.0",
+    "pydantic-settings>=2.14.1",
+]
+
+[[tool.uv.index]]
+url = "https://mirrors.aliyun.com/pypi/simple"
+default = true
+
+[dependency-groups]
+dev = ["basedpyright>=1.39.5", "ruff>=0.15.13"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = []
+fixable = ["ALL"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.basedpyright]
+include = ["src", "tests"]
+exclude = [".venv", ".ruff_cache", "app_data"]
+pythonVersion = "3.12"
+typeCheckingMode = "basic"
+reportMissingTypeStubs = "none"
+reportMissingParameterType = "none"
+reportMissingTypeArgument = "none"
+reportUnknownArgumentType = "none"
+reportUnknownMemberType = "none"
+reportUnknownParameterType = "none"
+reportUnknownVariableType = "none"

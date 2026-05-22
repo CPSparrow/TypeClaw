@@ -1,0 +1,19 @@
+# py&uv files
+__pycache__
+.python-version
+uv.lock
+
+# project files
+.vscode/
+.agents/
+.worktrees/
+.ruff_cache/
+.venv/
+todo.md
+app_data/
+
+# env files
+.env
+
+# reference files
+code_reference/
