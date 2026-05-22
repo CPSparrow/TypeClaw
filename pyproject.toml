@@ -8,6 +8,7 @@ dependencies = [
     "lark-oapi>=1.6.5",
     "pydantic-ai>=1.100.0",
     "pydantic-settings>=2.14.1",
+    "rich>=15.0.0",
 ]
 
 [[tool.uv.index]]

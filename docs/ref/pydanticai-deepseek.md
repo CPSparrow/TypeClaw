@@ -19,7 +19,7 @@ PydanticAI 官方文档说明，OpenAI 兼容模型可以通过 `OpenAIChatModel
 
 ## 2. DeepSeek v4 相关信息
 
-DeepSeek 官方文档显示，DeepSeek API 支持 OpenAI Chat Completions 接口；DeepSeek v4 相关模型包括 `deepseek-v4-pro` 与 `deepseek-v4-flash`，并支持 1M 上下文。
+DeepSeek 官方文档显示，DeepSeek API 支持 OpenAI Chat Completions 接口；DeepSeek v4 相关模型包括 `deepseek-v4-pro` 与 `deepseek-v4-flash`，并支持 1M 上下文。我们使用 `deepseek-v4-flash`
 
 参考入口:
 
