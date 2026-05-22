@@ -20,8 +20,8 @@ def _session_dir(settings: Settings) -> Path:
 
 
 def _filename(ts: datetime) -> str:
-    """根据时间戳生成会话文件名。"""
-    return ts.strftime("%Y%m%d-%H%M%S") + ".json"
+    """根据时间戳生成会话文件名（毫秒精度防覆盖）。"""
+    return ts.strftime("%Y%m%d-%H%M%S-%f") + ".json"
 
 
 def save_session(record: SessionRecord, settings: Settings) -> None:

@@ -17,3 +17,6 @@ app_data/
 
 # reference files
 code_reference/
+
+# code review output
+docs/review/

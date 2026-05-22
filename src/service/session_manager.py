@@ -12,6 +12,23 @@ from src.repo.sessions import save_session
 from src.types.session import SessionRecord
 
 
+def _format_token_count(count: int, decimals: int = 0) -> str:
+    """将 token 数值格式化为带单位的人类可读字符串。
+
+    Args:
+        count: token 数量。
+        decimals: 小数位数，总量显示 1 位、上限显示 0 位。
+
+    Returns:
+        格式化字符串，如 "500.0k" 或 "1m"。
+    """
+    if count >= 1_000_000:
+        return f"{count / 1_000_000:.{decimals}f}m"
+    if count >= 1_000:
+        return f"{count / 1_000:.{decimals}f}k"
+    return str(count)
+
+
 class SessionManager:
     """单会话管理器。
 
@@ -84,21 +101,9 @@ class SessionManager:
         total = total_input + total_output
         max_tokens = self._settings.model_max_context_tokens
         pct = (total / max_tokens * 100) if max_tokens else 0
-        # 格式化总量，带一位小数
-        if total >= 1_000_000:
-            total_str = f"{total / 1_000_000:.1f}m"
-        elif total >= 1_000:
-            total_str = f"{total / 1_000:.1f}k"
-        else:
-            total_str = str(total)
-        # 格式化上限
-        if max_tokens >= 1_000_000:
-            max_str = f"{max_tokens / 1_000_000:.0f}m"
-        elif max_tokens >= 1_000:
-            max_str = f"{max_tokens / 1_000:.0f}k"
-        else:
-            max_str = str(max_tokens)
-        return f"{pct:.0f}%,{total_str}/{max_str}"
+        return (
+            f"{pct:.0f}%,{_format_token_count(total, decimals=1)}/{_format_token_count(max_tokens)}"
+        )
 
     def _persist(self) -> None:
         """将当前会话状态写入磁盘。"""

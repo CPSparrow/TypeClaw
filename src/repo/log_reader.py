@@ -33,4 +33,4 @@ def read_log(layer: str, settings: Settings, lines: int = 10) -> list[str]:
     with log_path.open("r", encoding="utf-8") as f:
         all_lines = f.readlines()
     # 去除末尾换行符
-    return [line.rstrip("\n") for line in all_lines[-lines:]]
+    return [line.removesuffix("\n") for line in all_lines[-lines:]]

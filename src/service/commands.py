@@ -4,9 +4,13 @@
 所有入口(飞书、控制台)共享同一套规则，但使用不同的 CommandSet 实例。
 """
 
+import logging
+
 from src.config.settings import Settings
 from src.repo.log_reader import read_log
 from src.types.command import CommandSet
+
+service_logger = logging.getLogger("service")
 
 
 def _format_help(cmd_set: CommandSet) -> str:
@@ -62,6 +66,7 @@ def match_command(
     """
     # /help 是内置行为，不注册在 command_list 中
     if raw == "help" or raw == "h":
+        service_logger.debug("匹配到 /help 请求")
         return None, _format_help(cmd_set)
 
     # 检查 --help 后缀
@@ -75,14 +80,17 @@ def match_command(
     # 精确匹配
     names = {cmd.name for cmd in cmd_set.command_list}
     if raw in names:
+        service_logger.debug("精确匹配命令: /%s", raw)
         return raw, None
 
     # 前缀匹配
     unique = _find_unique_prefix(raw, cmd_set)
     if unique:
+        service_logger.debug("前缀提示: 输入 '/%s' 可能为 '/%s'", raw, unique)
         return None, f"您是否想输入: /{unique}？请完整输入。\n\n" + _format_help(cmd_set)
 
     # 无匹配
+    service_logger.debug("未知命令: /%s", raw)
     return None, f"未知命令: /{raw}\n\n" + _format_help(cmd_set)
 
 
@@ -121,4 +129,5 @@ def execute_command(
         case "chat":
             return "__ENTER_CHAT_MODE__"
         case _:
+            service_logger.warning("未实现的命令: /%s", cmd_name)
             return f"命令 /{cmd_name} 尚未实现。"

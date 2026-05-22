@@ -24,8 +24,8 @@ class Settings(BaseSettings):
     feishu_app_id: str = ""
     feishu_app_secret: str = ""
 
-    # AI 模型配置
-    model_base_url: str = ""
+    # AI 模型配置（DeepSeek 固定值，仅 API Key 需填写）
+    model_base_url: str = "https://api.deepseek.com/"
     model_api_key: str = ""
     model_name: str = "deepseek-v4-flash"
     model_max_context_tokens: int = 1_000_000

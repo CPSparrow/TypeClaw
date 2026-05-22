@@ -8,6 +8,7 @@ from rich.markdown import Markdown
 from rich.panel import Panel
 from src.config.settings import Settings
 from src.runtime.core import handle_console_input
+from src.service.ai_chat import ChatService
 from src.service.session_manager import SessionManager
 
 console = Console()
@@ -43,6 +44,7 @@ async def run_console(settings: Settings) -> None:
         settings: 应用配置。
     """
     session_mgr = SessionManager(settings)
+    chat_service = ChatService(settings)
     is_chat_mode = False
 
     _clear_screen()
@@ -56,7 +58,9 @@ async def run_console(settings: Settings) -> None:
             console.print("\n[dim]再见。[/dim]")
             break
 
-        response = await handle_console_input(user_input, session_mgr, settings, is_chat_mode)
+        response = await handle_console_input(
+            user_input, session_mgr, chat_service, settings, is_chat_mode
+        )
 
         if response == "__CLEAR_SCREEN__":
             _clear_screen()
